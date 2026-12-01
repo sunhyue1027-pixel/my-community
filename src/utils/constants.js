@@ -7,7 +7,7 @@ export const CATEGORIES = [
   { value: 'diet', label: '식단', icon: '🥗', color: '#15803D' },
   { value: 'body', label: '체중·인바디', icon: '⚖️', color: '#6D28D9' },
   { value: 'condition', label: '컨디션', icon: '💪', color: '#BE185D' },
-  { value: 'free', label: '자유', icon: '💬', color: '#64748B' },
+  { value: 'free', label: '자유', icon: '💬', color: '#475569' },
 ];
 
 /**
