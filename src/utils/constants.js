@@ -7,8 +7,10 @@ export const CATEGORIES = [
   { value: 'diet', label: '식단', icon: '🥗', color: '#15803D' },
   { value: 'body', label: '체중·인바디', icon: '⚖️', color: '#6D28D9' },
   { value: 'condition', label: '컨디션', icon: '💪', color: '#BE185D' },
-  { value: 'free', label: '자유', icon: '💬', color: '#475569' },
 ];
+
+/** 목록에 없는 카테고리 값(예전 '자유' 등)을 표시할 때 쓰는 기본값 */
+const FALLBACK_CATEGORY = { value: 'etc', label: '기타', icon: '📝', color: '#475569' };
 
 /**
  * 커뮤니티 게시판 카테고리 (트레이너와 소통 + 운동 관련 글)
@@ -33,10 +35,10 @@ export function isCommunityCategory(value) {
 /**
  * 카테고리 값으로 카테고리 정보 찾기 (기록 + 커뮤니티)
  * @param {string} value - 카테고리 값
- * @returns {object} 카테고리 정보 (없으면 '자유')
+ * @returns {object} 카테고리 정보 (없으면 '기타')
  */
 export function getCategory(value) {
-  return ALL_CATEGORIES.find((c) => c.value === value) ?? CATEGORIES[CATEGORIES.length - 1];
+  return ALL_CATEGORIES.find((c) => c.value === value) ?? FALLBACK_CATEGORY;
 }
 
 /**
