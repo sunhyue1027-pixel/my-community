@@ -16,7 +16,7 @@ const theme = createTheme({
       contrastText: '#FFFFFF',
     },
     background: {
-      default: '#F3F4F6',
+      default: '#E7E9ED', // 은은한 쿨 그레이 배경 (흰 카드가 또렷하게 보이도록)
       paper: '#FFFFFF',
     },
     text: {
