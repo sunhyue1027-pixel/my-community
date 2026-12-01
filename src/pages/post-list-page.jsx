@@ -200,7 +200,7 @@ function PostListPage() {
           <Box sx={ { display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 2, mb: 2.5 } }>
             <Box>
               <Box sx={ { fontSize: 14, color: 'primary.main', fontWeight: 600, mb: 0.5 } }>
-                { profile ? `${profile.name}님, 오늘도 건강하게 💪` : 'MO:ON 운동·식단 커뮤니티' }
+                { profile ? `${profile.name}님, 오늘도 건강하게 💪` : '운동·식단 커뮤니티' }
               </Box>
               <Box component="h1" sx={ { m: 0, fontSize: { xs: '1.6rem', md: '1.9rem' }, fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.3 } }>
                 { currentCategory ? `${currentCategory.icon} ${currentCategory.label}` : '전체 기록' }

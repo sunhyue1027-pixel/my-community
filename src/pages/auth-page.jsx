@@ -188,7 +188,7 @@ function AuthPage() {
             </Box>
 
             <Box sx={ { mt: 2.75, textAlign: 'center', fontSize: 14, color: 'text.secondary' } }>
-              { isSignup ? '이미 계정이 있으신가요?' : '아직 MO:ON 회원이 아니신가요?' }
+              { isSignup ? '이미 계정이 있으신가요?' : '아직 운동 커뮤니티 회원이 아니신가요?' }
               <Button
                 size="small"
                 onClick={ () => handleTabChange(isSignup ? 'login' : 'signup') }

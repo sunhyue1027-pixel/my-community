@@ -22,7 +22,7 @@ function Footer() {
         bgcolor: 'background.paper',
       } }
     >
-      MO:ON · 운동과 식단을 관리하는 자기관리 커뮤니티
+      운동 커뮤니티 · 운동과 식단을 관리하는 자기관리 커뮤니티
     </Box>
   );
 }

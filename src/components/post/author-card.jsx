@@ -23,7 +23,7 @@ function AuthorCard({ author, postCount }) {
     <Box sx={ { display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' } }>
       <UserAvatar name={ author?.name } size={ 64 } />
       <Box sx={ { fontSize: 17, fontWeight: 700, mt: 1.5 } }>{ author?.name ?? '알 수 없음' }</Box>
-      <Box sx={ { fontSize: 13, color: 'text.secondary' } }>MO:ON 멤버 #{ author?.id }</Box>
+      <Box sx={ { fontSize: 13, color: 'text.secondary' } }>운동 커뮤니티 멤버 #{ author?.id }</Box>
       <Box
         sx={ {
           display: 'grid',

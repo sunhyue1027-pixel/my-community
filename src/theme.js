@@ -1,7 +1,7 @@
 import { createTheme } from '@mui/material/styles';
 
 /**
- * MO:ON 테마 - 블랙에 가까운 딥 네이비 + 화이트 (운동·식단 관리)
+ * 운동 커뮤니티 테마 - 블랙에 가까운 딥 네이비 + 화이트 (운동·식단 관리)
  */
 const theme = createTheme({
   palette: {
