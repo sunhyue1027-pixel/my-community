@@ -4,7 +4,7 @@ import { getMood } from '../../utils/constants';
 import { formatDate } from '../../utils/date-utils';
 
 /**
- * DiaryBox 컴포넌트 - 게시물 상세의 '오늘의 다이어리' 영역 (날짜, 기분)
+ * DiaryBox 컴포넌트 - 게시물 상세의 '오늘의 컨디션' 영역 (날짜, 컨디션)
  *
  * Props:
  * @param {string} scheduleDate - 일정 날짜 'YYYY-MM-DD' [Optional]
@@ -19,7 +19,7 @@ function DiaryBox({ scheduleDate, mood }) {
 
   const items = [
     scheduleDate && { label: '날짜', value: formatDate(scheduleDate) },
-    moodInfo && { label: '기분', value: `${moodInfo.icon} ${moodInfo.label}` },
+    moodInfo && { label: '컨디션', value: `${moodInfo.icon} ${moodInfo.label}` },
   ].filter(Boolean);
 
   return (
@@ -29,12 +29,12 @@ function DiaryBox({ scheduleDate, mood }) {
         borderRadius: 2.5,
         border: 1,
         borderColor: 'primary.light',
-        background: 'linear-gradient(135deg, #EEF2F8, #F7F9FC)',
+        background: 'linear-gradient(135deg, #EDEFF3, #F7F8FA)',
         overflow: 'hidden',
       } }
     >
       <Box sx={ { fontSize: 13, fontWeight: 700, color: 'primary.dark', px: 2, py: 1.25, borderBottom: 1, borderColor: 'primary.light' } }>
-        📔 오늘의 다이어리
+        💪 오늘의 컨디션
       </Box>
       <Box sx={ { display: 'flex', gap: 4, px: 2, py: 1.75 } }>
         { items.map((item) => (

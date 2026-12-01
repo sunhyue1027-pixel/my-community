@@ -2,11 +2,11 @@
  * 카테고리 목록 (DB category 값 ↔ 화면 표시)
  */
 export const CATEGORIES = [
-  { value: 'schedule', label: '일정관리', icon: '🗓️', color: '#2A4F8F' },
-  { value: 'spending', label: '소비기록', icon: '💳', color: '#0E9F9E' },
-  { value: 'selfcare', label: '자기관리', icon: '🌱', color: '#7C5CFF' },
-  { value: 'diary', label: '다이어리', icon: '📔', color: '#D9578F' },
-  { value: 'workout', label: '운동', icon: '🏃', color: '#E5801F' },
+  { value: 'workout', label: '근력운동', icon: '🏋️', color: '#2D4A80' },
+  { value: 'cardio', label: '유산소', icon: '🏃', color: '#C2410C' },
+  { value: 'diet', label: '식단', icon: '🥗', color: '#15803D' },
+  { value: 'body', label: '체중·인바디', icon: '⚖️', color: '#6D28D9' },
+  { value: 'condition', label: '컨디션', icon: '💪', color: '#BE185D' },
   { value: 'free', label: '자유', icon: '💬', color: '#64748B' },
 ];
 
@@ -20,20 +20,20 @@ export function getCategory(value) {
 }
 
 /**
- * 다이어리용 오늘의 기분 목록
+ * 오늘의 컨디션 목록 (DB mood 값은 그대로 두고 표시만 컨디션으로)
  */
 export const MOODS = [
-  { value: 'great', label: '최고', icon: '😆' },
-  { value: 'good', label: '좋음', icon: '🙂' },
-  { value: 'calm', label: '평온', icon: '😌' },
+  { value: 'great', label: '최상', icon: '🔥' },
+  { value: 'good', label: '좋음', icon: '💪' },
+  { value: 'calm', label: '보통', icon: '🙂' },
   { value: 'tired', label: '피곤', icon: '😪' },
-  { value: 'sad', label: '우울', icon: '😢' },
+  { value: 'sad', label: '회복 필요', icon: '🤕' },
 ];
 
 /**
- * 기분 값으로 기분 정보 찾기
+ * 컨디션 값으로 컨디션 정보 찾기
  * @param {string} value - 기분 값
- * @returns {object|undefined} 기분 정보
+ * @returns {object|undefined} 컨디션 정보
  */
 export function getMood(value) {
   return MOODS.find((m) => m.value === value);
@@ -46,5 +46,5 @@ export const SORT_OPTIONS = [
   { value: 'latest', label: '최신순' },
   { value: 'oldest', label: '오래된순' },
   { value: 'comments', label: '댓글많은순' },
-  { value: 'schedule', label: '일정 가까운순' },
+  { value: 'schedule', label: '날짜 가까운순' },
 ];

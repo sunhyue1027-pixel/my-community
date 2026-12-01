@@ -93,7 +93,7 @@ function MiniCalendar({ marks = {}, selected, onSelect, initialDate }) {
                 bgcolor: isSelected ? 'primary.main' : 'transparent',
                 color: isSelected ? '#fff' : isToday ? 'primary.main' : 'text.primary',
                 fontWeight: isToday ? 800 : 400,
-                boxShadow: isToday && !isSelected ? 'inset 0 0 0 1.5px #C5D0E3' : 'none',
+                boxShadow: isToday && !isSelected ? 'inset 0 0 0 1.5px #C9CED8' : 'none',
                 '&:hover': { bgcolor: isReadOnly || isSelected ? undefined : 'primary.light' },
                 '&::after': hasMark ? {
                   content: '""',

@@ -22,7 +22,7 @@ function Footer() {
         bgcolor: 'background.paper',
       } }
     >
-      MO:ON · 일상을 정돈하는 라이프스타일 커뮤니티
+      MO:ON · 운동과 식단을 관리하는 자기관리 커뮤니티
     </Box>
   );
 }

@@ -17,7 +17,7 @@ import { CATEGORIES } from '../../utils/constants';
  * <CategoryMenu selected={ category } counts={ counts } onSelect={ setCategory } />
  */
 function CategoryMenu({ selected, counts, onSelect }) {
-  const items = [{ value: 'all', label: '전체 게시물', icon: '📋' }, ...CATEGORIES];
+  const items = [{ value: 'all', label: '전체 기록', icon: '📋' }, ...CATEGORIES];
 
   return (
     <List disablePadding sx={ { display: 'flex', flexDirection: 'column', gap: 0.25 } }>

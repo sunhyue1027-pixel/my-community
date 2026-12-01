@@ -6,18 +6,18 @@ import CloseIcon from '@mui/icons-material/Close';
 import { getCategory } from '../../utils/constants';
 
 /**
- * ScheduleList 컴포넌트 - 하루치 개인 일정 목록 (카테고리 색 표시, 완료 체크, 삭제)
+ * ScheduleList 컴포넌트 - 하루치 운동·식단 스케줄 목록 (카테고리 색 표시, 완료 체크, 삭제)
  *
  * Props:
  * @param {array} schedules - 일정 배열 { id, title, category, start_time, is_done } [Required]
  * @param {function} onToggle - 체크 시 실행, 일정 객체를 받음 [Required]
  * @param {function} onRemove - 삭제 시 실행, 일정 id를 받음 [Required]
- * @param {string} emptyMessage - 일정이 없을 때 문구 [Optional, 기본값: '일정이 없어요. + 를 눌러 추가해 보세요']
+ * @param {string} emptyMessage - 일정이 없을 때 문구 [Optional, 기본값: '스케줄이 없어요. + 를 눌러 추가해 보세요']
  *
  * Example usage:
  * <ScheduleList schedules={ todaySchedules } onToggle={ toggleSchedule } onRemove={ removeSchedule } />
  */
-function ScheduleList({ schedules, onToggle, onRemove, emptyMessage = '일정이 없어요. + 를 눌러 추가해 보세요' }) {
+function ScheduleList({ schedules, onToggle, onRemove, emptyMessage = '스케줄이 없어요. + 를 눌러 추가해 보세요' }) {
   if (schedules.length === 0) {
     return (
       <Box sx={ { fontSize: 12.5, color: 'text.secondary', textAlign: 'center', py: 1 } }>

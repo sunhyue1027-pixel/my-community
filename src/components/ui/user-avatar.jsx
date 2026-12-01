@@ -18,7 +18,7 @@ function UserAvatar({ name = '?', size = 32 }) {
         height: size,
         fontSize: size * 0.42,
         fontWeight: 700,
-        background: 'linear-gradient(135deg, #5A78AE, #1E3A6E)',
+        background: 'linear-gradient(135deg, #3A465E, #0B1222)',
       } }
     >
       { name?.[0] ?? '?' }

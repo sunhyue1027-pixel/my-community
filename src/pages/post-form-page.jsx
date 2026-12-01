@@ -36,7 +36,7 @@ function PostFormPage() {
   const [form, setForm] = useState(() => ({
     title: '',
     content: '',
-    category: 'schedule',
+    category: 'workout',
     schedule_date: toDateKey(new Date()),
     mood: '',
   }));
@@ -140,7 +140,7 @@ function PostFormPage() {
 
         <Grid container spacing={ 2 }>
           <Grid size={ { xs: 12, sm: 6 } }>
-            <Box sx={ labelSx }>일정 날짜 (캘린더에 표시돼요)</Box>
+            <Box sx={ labelSx }>운동·식단 날짜 (캘린더에 표시돼요)</Box>
             <TextField
               type="date"
               fullWidth
@@ -149,12 +149,12 @@ function PostFormPage() {
             />
           </Grid>
           <Grid size={ { xs: 12, sm: 6 } }>
-            <Box sx={ labelSx }>오늘의 기분</Box>
+            <Box sx={ labelSx }>오늘의 컨디션</Box>
             <ToggleButtonGroup
               exclusive
               value={ form.mood }
               onChange={ (_e, value) => handleChange('mood', value ?? '') }
-              aria-label="오늘의 기분"
+              aria-label="오늘의 컨디션"
             >
               { MOODS.map((m) => (
                 <ToggleButton key={ m.value } value={ m.value } title={ m.label } aria-label={ m.label } sx={ { fontSize: 22, px: 1.5, py: 0.75 } }>
@@ -169,7 +169,7 @@ function PostFormPage() {
           label="제목"
           value={ form.title }
           onChange={ (e) => handleChange('title', e.target.value) }
-          placeholder="예) 이번 주 운동 루틴 정리"
+          placeholder="예) 이번 주 하체 루틴 정리"
           slotProps={ { htmlInput: { maxLength: 100 } } }
         />
 
@@ -179,7 +179,7 @@ function PostFormPage() {
           onChange={ (e) => handleChange('content', e.target.value) }
           multiline
           minRows={ 10 }
-          placeholder={ '오늘의 일정, 소비, 운동 기록을 자유롭게 적어보세요.\n\n- 오전 9시 요가 30분\n- 점심 12,000원\n- 저녁 독서 1시간' }
+          placeholder={ '오늘의 운동과 식단을 자유롭게 기록해 보세요.\n\n- 스쿼트 5세트 × 10회\n- 러닝 5km 30분\n- 점심: 닭가슴살 샐러드' }
           slotProps={ { htmlInput: { maxLength: 10000 } } }
         />
 

@@ -1,29 +1,29 @@
 import { createTheme } from '@mui/material/styles';
 
 /**
- * MO:ON 테마 - 깔끔하고 정돈된 네이비 + 화이트
+ * MO:ON 테마 - 블랙에 가까운 딥 네이비 + 화이트 (운동·식단 관리)
  */
 const theme = createTheme({
   palette: {
     primary: {
-      main: '#2A4F8F',
-      light: '#E4EAF4',
-      dark: '#1E3A6E',
+      main: '#16213A',
+      light: '#E6E9EF',
+      dark: '#0B1222',
       contrastText: '#FFFFFF',
     },
     secondary: {
-      main: '#0E1E3D',
+      main: '#070B14',
       contrastText: '#FFFFFF',
     },
     background: {
-      default: '#F4F6FA',
+      default: '#F3F4F6',
       paper: '#FFFFFF',
     },
     text: {
-      primary: '#16203A',
-      secondary: '#5A6582',
+      primary: '#0E1424',
+      secondary: '#586174',
     },
-    divider: '#E6EAF3',
+    divider: '#E2E5EB',
   },
   shape: {
     borderRadius: 12,
@@ -47,8 +47,8 @@ const theme = createTheme({
     MuiPaper: {
       styleOverrides: {
         outlined: {
-          borderColor: '#E6EAF3',
-          boxShadow: '0 1px 2px rgba(22, 32, 58, 0.04), 0 4px 16px rgba(22, 32, 58, 0.05)',
+          borderColor: '#E2E5EB',
+          boxShadow: '0 1px 2px rgba(14, 20, 36, 0.05), 0 4px 16px rgba(14, 20, 36, 0.06)',
         },
       },
     },

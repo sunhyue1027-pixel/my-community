@@ -149,10 +149,10 @@ function PostDetailPage() {
             <SidePanel title="작성자">
               <AuthorCard author={ post.author } postCount={ authorPostCount } />
             </SidePanel>
-            <SidePanel title="일정 캘린더">
+            <SidePanel title="운동·식단 캘린더">
               <MiniCalendar key={ post.id } marks={ marks } selected={ post.schedule_date } initialDate={ calendarStart } />
               <Box sx={ { fontSize: 12.5, color: 'text.secondary', mt: 1.25 } }>
-                { post.schedule_date ? `🗓️ ${formatDate(post.schedule_date)} 일정이에요` : '등록된 일정 날짜가 없어요' }
+                { post.schedule_date ? `🏋️ ${formatDate(post.schedule_date)} 기록이에요` : '등록된 날짜가 없어요' }
               </Box>
             </SidePanel>
           </Box>

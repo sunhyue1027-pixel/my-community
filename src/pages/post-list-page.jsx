@@ -140,13 +140,13 @@ function PostListPage() {
         <Grid size={ { xs: 12, md: 3 } } sx={ { order: { xs: 2, md: 1 } } }>
           <Box sx={ { display: 'flex', flexDirection: 'column', gap: 2, position: { md: 'sticky' }, top: { md: 88 } } }>
             <SidePanel
-              title="캘린더"
+              title="운동·식단 캘린더"
               action={ (
-                <Tooltip title="일정 추가">
+                <Tooltip title="스케줄 추가">
                   <IconButton
                     size="small"
                     onClick={ handleOpenDialog }
-                    aria-label="일정 추가"
+                    aria-label="스케줄 추가"
                     sx={ {
                       width: 28,
                       height: 28,
@@ -167,15 +167,15 @@ function PostListPage() {
               <Box sx={ { fontSize: 12.5, color: 'text.secondary', mt: 1.25 } }>
                 { date ? (
                   <>
-                    📌 { date } 일정만 보는 중
+                    📌 { date } 스케줄만 보는 중
                     <Button size="small" onClick={ () => setDate(null) } sx={ { minWidth: 0, ml: 0.5, py: 0 } }>해제</Button>
                   </>
-                ) : '점이 있는 날짜를 눌러 일정을 확인하세요' }
+                ) : '점이 있는 날짜를 눌러 운동·식단을 확인하세요' }
               </Box>
               { profile && (
                 <Box sx={ { mt: 1.75, pt: 1.75, borderTop: 1, borderColor: 'divider' } }>
                   <Box sx={ { fontSize: 12.5, fontWeight: 700, color: 'text.secondary', mb: 1 } }>
-                    { date ? `${formatDate(date)} 내 일정` : '오늘 내 일정' }
+                    { date ? `${formatDate(date)} 내 스케줄` : '오늘 내 스케줄' }
                   </Box>
                   <ScheduleList
                     schedules={ daySchedules }
@@ -184,7 +184,7 @@ function PostListPage() {
                     emptyMessage={
                       scheduleFilter === 'all'
                         ? undefined
-                        : `${getCategory(scheduleFilter).label} 일정이 없어요${dayCounts.all ? ` (전체 ${dayCounts.all}개)` : ''}`
+                        : `${getCategory(scheduleFilter).label} 스케줄이 없어요${dayCounts.all ? ` (전체 ${dayCounts.all}개)` : ''}`
                     }
                   />
                 </Box>
@@ -200,10 +200,10 @@ function PostListPage() {
           <Box sx={ { display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 2, mb: 2.5 } }>
             <Box>
               <Box sx={ { fontSize: 14, color: 'primary.main', fontWeight: 600, mb: 0.5 } }>
-                { profile ? `${profile.name}님, 좋은 하루예요 ☀️` : 'MO:ON 커뮤니티' }
+                { profile ? `${profile.name}님, 오늘도 건강하게 💪` : 'MO:ON 운동·식단 커뮤니티' }
               </Box>
               <Box component="h1" sx={ { m: 0, fontSize: { xs: '1.6rem', md: '1.9rem' }, fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.3 } }>
-                { currentCategory ? `${currentCategory.icon} ${currentCategory.label}` : '전체 게시물' }
+                { currentCategory ? `${currentCategory.icon} ${currentCategory.label}` : '전체 기록' }
               </Box>
             </Box>
             { profile && (
@@ -280,7 +280,7 @@ function PostListPage() {
         key={ dialogKey }
         isOpen={ isDialogOpen }
         defaultDate={ date ?? todayKey }
-        defaultCategory={ scheduleFilter === 'all' ? 'schedule' : scheduleFilter }
+        defaultCategory={ scheduleFilter === 'all' ? 'workout' : scheduleFilter }
         onClose={ () => setIsDialogOpen(false) }
         onSubmit={ addSchedule }
       />

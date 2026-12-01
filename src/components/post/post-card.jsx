@@ -34,8 +34,8 @@ function PostCard({ post }) {
         transition: 'transform 0.15s, box-shadow 0.15s, border-color 0.15s',
         '&:hover': {
           transform: 'translateY(-2px)',
-          borderColor: '#C5D0E3',
-          boxShadow: '0 10px 28px rgba(42, 79, 143, 0.12)',
+          borderColor: '#C9CED8',
+          boxShadow: '0 10px 28px rgba(14, 20, 36, 0.14)',
         },
       } }
     >

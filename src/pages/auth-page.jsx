@@ -19,7 +19,7 @@ const ERROR_MESSAGES = {
   'User already registered': '이미 가입된 이메일이에요.',
 };
 
-const FEATURES = ['🗓️ 캘린더로 보는 나의 일정', '💳 소비 기록과 습관 점검', '🏃 운동·자기관리 루틴 공유'];
+const FEATURES = ['🏋️ 캘린더로 관리하는 운동 스케줄', '🥗 매일의 식단 기록과 점검', '⚖️ 체중·컨디션 변화 공유'];
 
 const EMPTY_FORM = { name: '', email: '', password: '', confirm: '' };
 
@@ -97,11 +97,11 @@ function AuthPage() {
               mb: 2,
             } }
           >
-            오늘의 일상을<br />차곡차곡 정돈해요
+            오늘의 운동과 식단을<br />차곡차곡 관리해요
           </Box>
           <Box sx={ { color: 'text.secondary', fontSize: { xs: '0.95rem', md: '1.05rem' }, lineHeight: 1.6 } }>
-            일정, 소비, 자기관리, 운동, 다이어리까지.<br />
-            나의 루틴을 기록하고 함께 나누는 공간이에요.
+            근력운동, 유산소, 식단, 체중, 컨디션까지.<br />
+            나의 운동 루틴을 기록하고 함께 나누는 공간이에요.
           </Box>
           <Box sx={ { display: { xs: 'none', md: 'flex' }, flexDirection: 'column', gap: 1.25, mt: 3.5 } }>
             { FEATURES.map((feature) => (
@@ -115,7 +115,7 @@ function AuthPage() {
         <Grid size={ { xs: 12, md: 5 } }>
           <Paper
             variant="outlined"
-            sx={ { p: { xs: 3, md: 4 }, borderRadius: 5, boxShadow: '0 20px 60px rgba(42, 79, 143, 0.1)' } }
+            sx={ { p: { xs: 3, md: 4 }, borderRadius: 5, boxShadow: '0 20px 60px rgba(14, 20, 36, 0.12)' } }
           >
             <Tabs
               value={ tab }
@@ -123,7 +123,7 @@ function AuthPage() {
               variant="fullWidth"
               sx={ {
                 mb: 3.5,
-                bgcolor: '#EEF2F8',
+                bgcolor: '#EDEFF3',
                 borderRadius: 3,
                 p: 0.5,
                 minHeight: 0,

@@ -41,7 +41,7 @@ export function useSchedules(userId) {
       .insert({ user_id: userId, title, category, schedule_date: scheduleDate, start_time: startTime || null })
       .select('id, title, category, schedule_date, start_time, is_done')
       .single();
-    if (error) return '일정을 저장하지 못했어요.';
+    if (error) return '스케줄을 저장하지 못했어요.';
     setSchedules((prev) => sortSchedules([...prev, data]));
     return null;
   }, [userId, setSchedules]);

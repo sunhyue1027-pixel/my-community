@@ -17,7 +17,7 @@ import { CATEGORIES } from '../../utils/constants';
  */
 function ScheduleCategoryFilter({ selected, onSelect, hasAll = false, counts }) {
   const options = hasAll
-    ? [{ value: 'all', label: '전체', icon: '', color: '#2A4F8F' }, ...CATEGORIES]
+    ? [{ value: 'all', label: '전체', icon: '', color: '#16213A' }, ...CATEGORIES]
     : CATEGORIES;
 
   return (

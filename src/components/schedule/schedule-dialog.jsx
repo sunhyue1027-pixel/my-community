@@ -11,20 +11,20 @@ import TextField from '@mui/material/TextField';
 import ScheduleCategoryFilter from './schedule-category-filter';
 
 /**
- * ScheduleDialog 컴포넌트 - 새 일정을 입력하는 창
+ * ScheduleDialog 컴포넌트 - 새 운동·식단 스케줄을 입력하는 창
  * 열릴 때마다 key를 바꿔서 마운트하면 입력값이 초기화된다.
  *
  * Props:
  * @param {boolean} isOpen - 창 열림 여부 [Required]
  * @param {string} defaultDate - 처음 채워질 날짜 'YYYY-MM-DD' [Required]
- * @param {string} defaultCategory - 처음 선택될 카테고리 값 [Optional, 기본값: 'schedule']
+ * @param {string} defaultCategory - 처음 선택될 카테고리 값 [Optional, 기본값: 'workout']
  * @param {function} onClose - 닫기 시 실행 [Required]
  * @param {function} onSubmit - 저장 시 실행, { title, category, scheduleDate, startTime }을 받아 에러 메시지(또는 null)를 반환 [Required]
  *
  * Example usage:
  * <ScheduleDialog isOpen={ isOpen } defaultDate="2026-11-24" onClose={ close } onSubmit={ addSchedule } />
  */
-function ScheduleDialog({ isOpen, defaultDate, defaultCategory = 'schedule', onClose, onSubmit }) {
+function ScheduleDialog({ isOpen, defaultDate, defaultCategory = 'workout', onClose, onSubmit }) {
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState(defaultCategory);
   const [scheduleDate, setScheduleDate] = useState(defaultDate);
@@ -35,7 +35,7 @@ function ScheduleDialog({ isOpen, defaultDate, defaultCategory = 'schedule', onC
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!title.trim() || !scheduleDate) {
-      setError('일정 내용과 날짜를 입력해 주세요.');
+      setError('스케줄 내용과 날짜를 입력해 주세요.');
       return;
     }
     setIsSaving(true);
@@ -48,14 +48,14 @@ function ScheduleDialog({ isOpen, defaultDate, defaultCategory = 'schedule', onC
   return (
     <Dialog open={ isOpen } onClose={ onClose } fullWidth maxWidth="xs" slotProps={ { paper: { sx: { borderRadius: 4 } } } }>
       <Box component="form" onSubmit={ handleSubmit } noValidate>
-        <DialogTitle sx={ { fontWeight: 800, pb: 1 } }>🗓️ 새 일정</DialogTitle>
+        <DialogTitle sx={ { fontWeight: 800, pb: 1 } }>🏋️ 새 스케줄</DialogTitle>
         <DialogContent sx={ { display: 'flex', flexDirection: 'column', gap: 2, pt: '8px !important' } }>
           { error && <Alert severity="error">{ error }</Alert> }
           <TextField
             label="무엇을 하나요?"
             value={ title }
             onChange={ (e) => setTitle(e.target.value) }
-            placeholder="예) 헬스장 PT, 카드값 정리"
+            placeholder="예) 하체 운동 1시간, 점심 닭가슴살 샐러드"
             autoFocus
             fullWidth
             slotProps={ { htmlInput: { maxLength: 100 } } }
@@ -86,7 +86,7 @@ function ScheduleDialog({ isOpen, defaultDate, defaultCategory = 'schedule', onC
         <DialogActions sx={ { px: 3, pb: 2.5 } }>
           <Button onClick={ onClose } color="inherit">취소</Button>
           <Button type="submit" variant="contained" disabled={ isSaving }>
-            { isSaving ? '저장 중…' : '일정 추가' }
+            { isSaving ? '저장 중…' : '스케줄 추가' }
           </Button>
         </DialogActions>
       </Box>
