@@ -8,10 +8,13 @@ import Paper from '@mui/material/Paper';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import TextField from '@mui/material/TextField';
+import ToggleButton from '@mui/material/ToggleButton';
+import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 
 import PageLayout from '../components/common/page-layout';
 import BrandLogo from '../components/ui/brand-logo';
 import { useAuth } from '../hooks/use-auth';
+import { ROLES } from '../utils/constants';
 
 const ERROR_MESSAGES = {
   'Invalid login credentials': '아이디(이메일) 또는 비밀번호가 올바르지 않아요.',
@@ -19,9 +22,9 @@ const ERROR_MESSAGES = {
   'User already registered': '이미 가입된 이메일이에요.',
 };
 
-const FEATURES = ['🏋️ 캘린더로 관리하는 운동 스케줄', '🥗 매일의 식단 기록과 점검', '⚖️ 체중·컨디션 변화 공유'];
+const FEATURES = ['🏋️ 주간 캘린더로 관리하는 운동 스케줄', '🥗 매일의 식단 기록과 점검', '🙋 헬스 트레이너와 소통하는 커뮤니티'];
 
-const EMPTY_FORM = { name: '', email: '', password: '', confirm: '' };
+const EMPTY_FORM = { name: '', email: '', password: '', confirm: '', role: 'member' };
 
 /**
  * AuthPage 컴포넌트 - 로그인 / 회원가입 탭 페이지
@@ -66,7 +69,7 @@ function AuthPage() {
 
     setIsSubmitting(true);
     if (isSignup) {
-      const { data, error: signUpError } = await signUp(form.name.trim(), form.email.trim(), form.password);
+      const { data, error: signUpError } = await signUp(form.name.trim(), form.email.trim(), form.password, form.role);
       if (signUpError) {
         setError(ERROR_MESSAGES[signUpError.message] ?? signUpError.message);
       } else if (!data.session) {
@@ -136,6 +139,22 @@ function AuthPage() {
             </Tabs>
 
             <Box component="form" onSubmit={ handleSubmit } sx={ { display: 'flex', flexDirection: 'column', gap: 2 } }>
+              { isSignup && (
+                <ToggleButtonGroup
+                  exclusive
+                  fullWidth
+                  size="small"
+                  value={ form.role }
+                  onChange={ (_e, value) => value && setForm({ ...form, role: value }) }
+                  aria-label="회원 유형"
+                >
+                  { ROLES.map((r) => (
+                    <ToggleButton key={ r.value } value={ r.value } sx={ { fontWeight: 700 } }>
+                      { r.icon } { r.label }
+                    </ToggleButton>
+                  )) }
+                </ToggleButtonGroup>
+              ) }
               { isSignup && (
                 <TextField
                   label="이름"

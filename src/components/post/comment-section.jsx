@@ -9,6 +9,7 @@ import TextField from '@mui/material/TextField';
 import { useAuth } from '../../hooks/use-auth';
 import { supabase } from '../../lib/supabase';
 import { timeAgo } from '../../utils/date-utils';
+import TrainerBadge from '../ui/trainer-badge';
 import UserAvatar from '../ui/user-avatar';
 
 /**
@@ -35,7 +36,7 @@ function CommentSection({ postId, postAuthorId }) {
     let isIgnored = false;
     supabase
       .from('comments')
-      .select('id, content, created_at, user_id, author:users(id, name)')
+      .select('id, content, created_at, user_id, author:users(id, name, role)')
       .eq('post_id', postId)
       .order('created_at', { ascending: true })
       .then(({ data }) => {
@@ -104,6 +105,7 @@ function CommentSection({ postId, postAuthorId }) {
             <Box sx={ { flex: 1, minWidth: 0 } }>
               <Box sx={ { display: 'flex', alignItems: 'center', gap: 1, fontSize: 13, color: 'text.secondary', mb: 0.25 } }>
                 <Box component="strong" sx={ { color: 'text.primary', fontSize: 14 } }>{ c.author?.name ?? '알 수 없음' }</Box>
+                <TrainerBadge role={ c.author?.role } />
                 { c.user_id === postAuthorId && (
                   <Chip label="작성자" size="small" sx={ { height: 20, fontSize: 11, bgcolor: 'primary.light', color: 'primary.main' } } />
                 ) }

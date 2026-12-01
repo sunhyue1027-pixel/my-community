@@ -20,12 +20,12 @@ import ScheduleDialog from '../components/schedule/schedule-dialog';
 import ScheduleList from '../components/schedule/schedule-list';
 import EmptyState from '../components/ui/empty-state';
 import LoadingView from '../components/ui/loading-view';
-import MiniCalendar from '../components/ui/mini-calendar';
 import SidePanel from '../components/ui/side-panel';
+import WeekCalendar from '../components/ui/week-calendar';
 import { useAuth } from '../hooks/use-auth';
 import { useSchedules } from '../hooks/use-schedules';
 import { supabase } from '../lib/supabase';
-import { CATEGORIES, SORT_OPTIONS, getCategory } from '../utils/constants';
+import { CATEGORIES, COMMUNITY_CATEGORIES, SORT_OPTIONS, getCategory } from '../utils/constants';
 import { formatDate, toDateKey } from '../utils/date-utils';
 
 /** 정렬 기준 함수 모음 */
@@ -91,10 +91,24 @@ function PostListPage() {
     return { daySchedules: ofDay.filter(matchesFilter), dayCounts: result };
   }, [schedules, date, todayKey, matchesFilter]);
 
+  /** 주간 캘린더에 표시할 날짜별 할 일 개수 { total, done } (캘린더 필터 적용) */
+  const scheduleCounts = useMemo(() => {
+    const result = {};
+    schedules.filter(matchesFilter).forEach((s) => {
+      const prev = result[s.schedule_date] ?? { total: 0, done: 0 };
+      result[s.schedule_date] = { total: prev.total + 1, done: prev.done + (s.is_done ? 1 : 0) };
+    });
+    return result;
+  }, [schedules, matchesFilter]);
+
+  const doneCount = daySchedules.filter((s) => s.is_done).length;
+
   useEffect(() => {
     supabase
       .from('posts')
-      .select('id, title, content, category, schedule_date, mood, created_at, author:users(id, name), comments(count)')
+      .select('id, title, content, category, schedule_date, mood, created_at, author:users(id, name, role), comments(count)')
+      // 커뮤니티 글(트레이너 Q&A 등)은 커뮤니티 페이지에서만 보여줌
+      .not('category', 'in', `(${COMMUNITY_CATEGORIES.map((c) => c.value).join(',')})`)
       .order('created_at', { ascending: false })
       .then(({ data, error: fetchError }) => {
         if (fetchError) setError('게시물을 불러오지 못했어요.');
@@ -140,7 +154,7 @@ function PostListPage() {
         <Grid size={ { xs: 12, md: 3 } } sx={ { order: { xs: 2, md: 1 } } }>
           <Box sx={ { display: 'flex', flexDirection: 'column', gap: 2, position: { md: 'sticky' }, top: { md: 88 } } }>
             <SidePanel
-              title="운동·식단 캘린더"
+              title="이번 주 운동·식단"
               action={ (
                 <Tooltip title="스케줄 추가">
                   <IconButton
@@ -163,19 +177,36 @@ function PostListPage() {
               <Box sx={ { mb: 1.5 } }>
                 <ScheduleCategoryFilter selected={ scheduleFilter } onSelect={ setScheduleFilter } hasAll />
               </Box>
-              <MiniCalendar marks={ marks } selected={ date } onSelect={ setDate } />
+              <WeekCalendar
+                marks={ marks }
+                counts={ scheduleCounts }
+                selected={ date ?? todayKey }
+                onSelect={ (key) => setDate(key === date ? null : key) }
+              />
               <Box sx={ { fontSize: 12.5, color: 'text.secondary', mt: 1.25 } }>
                 { date ? (
                   <>
-                    📌 { date } 스케줄만 보는 중
+                    📌 { formatDate(date) } 기록만 보는 중
                     <Button size="small" onClick={ () => setDate(null) } sx={ { minWidth: 0, ml: 0.5, py: 0 } }>해제</Button>
                   </>
-                ) : '점이 있는 날짜를 눌러 운동·식단을 확인하세요' }
+                ) : '날짜를 눌러 그날 해야 할 운동·식단을 확인하세요' }
               </Box>
+              { !profile && (
+                <Box sx={ { mt: 1.75, pt: 1.75, borderTop: 1, borderColor: 'divider', fontSize: 12.5, color: 'text.secondary', textAlign: 'center' } }>
+                  로그인하면 날짜별 할 일을 관리할 수 있어요
+                </Box>
+              ) }
               { profile && (
                 <Box sx={ { mt: 1.75, pt: 1.75, borderTop: 1, borderColor: 'divider' } }>
-                  <Box sx={ { fontSize: 12.5, fontWeight: 700, color: 'text.secondary', mb: 1 } }>
-                    { date ? `${formatDate(date)} 내 스케줄` : '오늘 내 스케줄' }
+                  <Box sx={ { display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 } }>
+                    <Box sx={ { fontSize: 13.5, fontWeight: 800 } }>
+                      { !date || date === todayKey ? '📋 오늘 할 일' : `📋 ${formatDate(date)} 할 일` }
+                    </Box>
+                    { daySchedules.length > 0 && (
+                      <Box sx={ { fontSize: 12, fontWeight: 700, color: doneCount === daySchedules.length ? '#15803D' : 'text.secondary' } }>
+                        { doneCount }/{ daySchedules.length } 완료
+                      </Box>
+                    ) }
                   </Box>
                   <ScheduleList
                     schedules={ daySchedules }
@@ -219,11 +250,12 @@ function PostListPage() {
                 <Chip
                   key={ c.value }
                   label={ c.label }
+                  size="small"
                   clickable
                   onClick={ () => setCategory(c.value) }
                   variant={ category === c.value ? 'filled' : 'outlined' }
                   color={ category === c.value ? 'secondary' : 'default' }
-                  sx={ { bgcolor: category === c.value ? undefined : 'background.paper' } }
+                  sx={ { fontSize: 12, bgcolor: category === c.value ? undefined : 'background.paper' } }
                 />
               )) }
             </Box>

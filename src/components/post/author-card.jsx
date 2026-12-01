@@ -1,13 +1,14 @@
 import Box from '@mui/material/Box';
 
 import { formatDate } from '../../utils/date-utils';
+import TrainerBadge from '../ui/trainer-badge';
 import UserAvatar from '../ui/user-avatar';
 
 /**
  * AuthorCard 컴포넌트 - 게시물 작성자 정보 (사용자 번호, 기록 수, 가입일)
  *
  * Props:
- * @param {object} author - 작성자 { id, name, created_at } [Required]
+ * @param {object} author - 작성자 { id, name, role, created_at } [Required]
  * @param {number} postCount - 작성자의 게시물 수 [Optional]
  *
  * Example usage:
@@ -23,7 +24,11 @@ function AuthorCard({ author, postCount }) {
     <Box sx={ { display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' } }>
       <UserAvatar name={ author?.name } size={ 64 } />
       <Box sx={ { fontSize: 17, fontWeight: 700, mt: 1.5 } }>{ author?.name ?? '알 수 없음' }</Box>
-      <Box sx={ { fontSize: 13, color: 'text.secondary' } }>운동 커뮤니티 멤버 #{ author?.id }</Box>
+      { author?.role === 'trainer' ? (
+        <Box sx={ { mt: 0.5 } }><TrainerBadge role={ author.role } /></Box>
+      ) : (
+        <Box sx={ { fontSize: 13, color: 'text.secondary' } }>운동 커뮤니티 멤버 #{ author?.id }</Box>
+      ) }
       <Box
         sx={ {
           display: 'grid',

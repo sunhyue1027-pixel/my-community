@@ -17,7 +17,7 @@ function AuthProvider({ children }) {
   const [profile, setProfile] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  /** users 테이블에서 내 프로필(사용자 번호, 이름) 조회 */
+  /** users 테이블에서 내 프로필(사용자 번호, 이름, 회원 유형) 조회 */
   const loadProfile = useCallback(async (authUser) => {
     if (!authUser) {
       setProfile(null);
@@ -27,7 +27,7 @@ function AuthProvider({ children }) {
     for (let i = 0; i < 3; i++) {
       const { data } = await supabase
         .from('users')
-        .select('id, name, created_at')
+        .select('id, name, role, created_at')
         .eq('auth_id', authUser.id)
         .maybeSingle();
       if (data) {
@@ -60,10 +60,10 @@ function AuthProvider({ children }) {
     profile,
     isLoading,
     signIn: (email, password) => supabase.auth.signInWithPassword({ email, password }),
-    signUp: (name, email, password) => supabase.auth.signUp({
+    signUp: (name, email, password, role = 'member') => supabase.auth.signUp({
       email,
       password,
-      options: { data: { name } },
+      options: { data: { name, role } },
     }),
     signOut: () => supabase.auth.signOut(),
   }), [session, profile, isLoading]);

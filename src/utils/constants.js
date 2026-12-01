@@ -11,13 +11,41 @@ export const CATEGORIES = [
 ];
 
 /**
- * 카테고리 값으로 카테고리 정보 찾기
+ * 커뮤니티 게시판 카테고리 (트레이너와 소통 + 운동 관련 글)
+ */
+export const COMMUNITY_CATEGORIES = [
+  { value: 'qna', label: '트레이너 Q&A', icon: '🙋', color: '#0F766E' },
+  { value: 'tip', label: '운동 팁', icon: '💡', color: '#B45309' },
+  { value: 'talk', label: '운동 수다', icon: '🗣️', color: '#4338CA' },
+];
+
+const ALL_CATEGORIES = [...CATEGORIES, ...COMMUNITY_CATEGORIES];
+
+/**
+ * 커뮤니티 카테고리인지 확인
+ * @param {string} value - 카테고리 값
+ * @returns {boolean} 커뮤니티 글 여부
+ */
+export function isCommunityCategory(value) {
+  return COMMUNITY_CATEGORIES.some((c) => c.value === value);
+}
+
+/**
+ * 카테고리 값으로 카테고리 정보 찾기 (기록 + 커뮤니티)
  * @param {string} value - 카테고리 값
  * @returns {object} 카테고리 정보 (없으면 '자유')
  */
 export function getCategory(value) {
-  return CATEGORIES.find((c) => c.value === value) ?? CATEGORIES[CATEGORIES.length - 1];
+  return ALL_CATEGORIES.find((c) => c.value === value) ?? CATEGORIES[CATEGORIES.length - 1];
 }
+
+/**
+ * 회원 유형 (users.role)
+ */
+export const ROLES = [
+  { value: 'member', label: '일반 회원', icon: '🙂' },
+  { value: 'trainer', label: '헬스 트레이너', icon: '🏅' },
+];
 
 /**
  * 오늘의 컨디션 목록 (DB mood 값은 그대로 두고 표시만 컨디션으로)

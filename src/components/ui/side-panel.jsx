@@ -10,7 +10,7 @@ import Paper from '@mui/material/Paper';
  * @param {node} children - 패널 내용 [Required]
  *
  * Example usage:
- * <SidePanel title="캘린더" action={ <IconButton /> }><MiniCalendar /></SidePanel>
+ * <SidePanel title="캘린더" action={ <IconButton /> }><WeekCalendar /></SidePanel>
  */
 function SidePanel({ title, action, children }) {
   return (

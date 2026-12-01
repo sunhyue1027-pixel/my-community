@@ -54,6 +54,9 @@ function Header() {
             <Button component={ RouterLink } to="/" sx={ navButtonSx(pathname === '/') }>
               피드
             </Button>
+            <Button component={ RouterLink } to="/community" sx={ navButtonSx(pathname === '/community') }>
+              커뮤니티
+            </Button>
             { profile && (
               <Button
                 component={ RouterLink }
@@ -69,7 +72,7 @@ function Header() {
               <>
                 <UserAvatar name={ profile.name } size={ 32 } />
                 <Box sx={ { fontWeight: 600, fontSize: 14, display: { xs: 'none', sm: 'block' } } }>
-                  { profile.name }
+                  { profile.role === 'trainer' ? '🏅 ' : '' }{ profile.name }
                 </Box>
                 <Button
                   component={ RouterLink }

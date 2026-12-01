@@ -13,10 +13,11 @@ import DiaryBox from '../components/post/diary-box';
 import CategoryBadge from '../components/ui/category-badge';
 import EmptyState from '../components/ui/empty-state';
 import LoadingView from '../components/ui/loading-view';
-import MiniCalendar from '../components/ui/mini-calendar';
 import SidePanel from '../components/ui/side-panel';
+import WeekCalendar from '../components/ui/week-calendar';
 import { useAuth } from '../hooks/use-auth';
 import { supabase } from '../lib/supabase';
+import { getCategory, isCommunityCategory } from '../utils/constants';
 import { formatDate, fromDateKey } from '../utils/date-utils';
 
 /**
@@ -42,7 +43,7 @@ function PostDetailPage() {
       setIsLoading(true);
       const { data } = await supabase
         .from('posts')
-        .select('*, author:users(id, name, created_at)')
+        .select('*, author:users(id, name, role, created_at)')
         .eq('id', id)
         .maybeSingle();
       if (isIgnored) return;
@@ -68,7 +69,7 @@ function PostDetailPage() {
     if (!confirm('이 기록을 삭제할까요?')) return;
     const { error } = await supabase.from('posts').delete().eq('id', id);
     if (error) alert('삭제하지 못했어요.');
-    else navigate('/');
+    else navigate(isCommunityCategory(post.category) ? '/community' : '/');
   };
 
   if (isLoading) return <LoadingView />;
@@ -84,13 +85,15 @@ function PostDetailPage() {
   }
 
   const isOwner = profile?.id === post.user_id;
+  const isCommunity = isCommunityCategory(post.category);
+  const listPath = isCommunity ? '/community' : '/';
   const isEdited = new Date(post.updated_at) - new Date(post.created_at) > 1000;
-  const marks = post.schedule_date ? { [post.schedule_date]: 1 } : {};
+  const marks = post.schedule_date ? { [post.schedule_date]: [getCategory(post.category).color] } : {};
   const calendarStart = post.schedule_date ? fromDateKey(post.schedule_date) : new Date(post.created_at);
 
   return (
     <PageLayout>
-      <Button component={ RouterLink } to="/" startIcon={ <ArrowBackIcon /> } sx={ { color: 'text.secondary', mb: 2 } }>
+      <Button component={ RouterLink } to={ listPath } startIcon={ <ArrowBackIcon /> } sx={ { color: 'text.secondary', mb: 2 } }>
         목록으로
       </Button>
 
@@ -134,7 +137,7 @@ function PostDetailPage() {
               ) }
             </Box>
 
-            <DiaryBox scheduleDate={ post.schedule_date } mood={ post.mood } />
+            { !isCommunity && <DiaryBox scheduleDate={ post.schedule_date } mood={ post.mood } /> }
 
             <Box sx={ { whiteSpace: 'pre-wrap', wordBreak: 'break-word', fontSize: 16, lineHeight: 1.85, pt: 3 } }>
               { post.content }
@@ -149,12 +152,14 @@ function PostDetailPage() {
             <SidePanel title="작성자">
               <AuthorCard author={ post.author } postCount={ authorPostCount } />
             </SidePanel>
-            <SidePanel title="운동·식단 캘린더">
-              <MiniCalendar key={ post.id } marks={ marks } selected={ post.schedule_date } initialDate={ calendarStart } />
-              <Box sx={ { fontSize: 12.5, color: 'text.secondary', mt: 1.25 } }>
-                { post.schedule_date ? `🏋️ ${formatDate(post.schedule_date)} 기록이에요` : '등록된 날짜가 없어요' }
-              </Box>
-            </SidePanel>
+            { !isCommunity && (
+              <SidePanel title="운동·식단 캘린더">
+                <WeekCalendar key={ post.id } marks={ marks } selected={ post.schedule_date } initialDate={ calendarStart } />
+                <Box sx={ { fontSize: 12.5, color: 'text.secondary', mt: 1.25 } }>
+                  { post.schedule_date ? `🏋️ ${formatDate(post.schedule_date)} 기록이에요` : '등록된 날짜가 없어요' }
+                </Box>
+              </SidePanel>
+            ) }
           </Box>
         </Grid>
       </Grid>
